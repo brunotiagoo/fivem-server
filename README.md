@@ -1,38 +1,32 @@
-# cfx-server-data
-_The data repository for Cfx.re servers_
+# Distrito 5 — Servidor FiveM PT
 
-## Deprecation notice
-This repository itself is considered finalized/immutable and is currently archived. Pull requests or issue reports were not merged for a *while*, using the contents of the repository should still be fine (and this shouldn't change until mentioned otherwise).
+Servidor de roleplay com componente forte de Crime Organizado / Máfia, para a comunidade portuguesa.
 
-In the future, relevant parts of this repository will be moved to [citizenfx/fivem](https://github.com/citizenfx/fivem) to be bundled with actual server builds, and the examples (+ legacy API-like resources) will be moved to a new repository.
+**Estado:** Em desenvolvimento (Fase 1.1 — Base ESX completa)
 
-If there's any critical issue in the code in this repository, posting on the [Cfx.re forums](https://forum.cfx.re/) may work.
+## Stack Técnica
 
-## Usage
-1. Make sure to `git clone`. Don't "Download ZIP", as that'll make it _much_ harder to update to newer versions.
-2. Put custom resources in `resources/[local]/` if you don't want to be affected by any random messups.
+- **Framework:** ESX Legacy 1.13.5
+- **Database:** MariaDB (via XAMPP)
+- **Inventário:** ox_inventory (em curso)
+- **Biblioteca:** ox_lib
+- **Painel:** txAdmin
 
-### Advanced usage
-You can also consider using the repository as a submodule + symlink for your own Git repository:
+## Setup Local (Desenvolvimento)
 
-**Linux**:
-```
-$ git submodule add https://github.com/citizenfx/cfx-server-data.git vendor/server-data
-$ ln -s ../vendor/server-data/resources/ 'resources/[base]/'
-```
+1. Clonar este repo para `C:\FiveMServer\server-data\`
+2. Descarregar artefactos FiveM para `C:\FiveMServer\server\`
+3. Instalar XAMPP, definir password MySQL
+4. Criar BD `fivem_server` (collation `utf8mb4_general_ci`)
+5. Importar SQL files do ESX (ver `[sql]/legacy.sql`)
+6. Copiar `server.cfg.example` para `server.cfg`
+7. Preencher credenciais no `server.cfg`
+8. Arrancar via txAdmin
 
-**Windows**:
-```
-> git submodule add https://github.com/citizenfx/cfx-server-data.git vendor/server-data
-> mklink /d resources\[base] ..\vendor\server-data\resources
-```
+## Roadmap
 
-## Policy
-You can make pull requests to propose changes that benefit _everyone_. Add new useful resources, change/improve
-existing ones - anything goes, as long as you make sure to:
+Ver `BIBLIA.md` (documento de design completo).
 
-1. Not break existing users/APIs.
-2. Not change default behavior without a toggle.
-3. Use best practices (convars over config files, native commands wherever possible, etc.)
+## Licença
 
-Modifying or rewriting existing resources in this repository for local use only is _strongly_ discouraged.
+Privado — todos os direitos reservados.

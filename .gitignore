@@ -1,8 +1,27 @@
-﻿cache/
+﻿# Cache
+cache/
 logs/
+
+# Server output
 crashes/
 *.log
+
+# Backups locais
 *.bak
 *.backup
+*.sql.gz
+
+# IDE
 .vscode/
 .idea/
+
+# CREDENCIAIS - NUNCA COMMITAR
+server.cfg
+*.key
+*.pem
+secrets.cfg
+.env
+
+# Sistema
+.DS_Store
+Thumbs.db

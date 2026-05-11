@@ -1,0 +1,55 @@
+# ╔══════════════════════════════════════════════════════════════╗
+# ║         SERVIDOR FIVEM - DISTRITO 5                          ║
+# ║         server.cfg.example - TEMPLATE                        ║
+# ║         Copia para server.cfg e preenche com creds           ║
+# ╚══════════════════════════════════════════════════════════════╝
+
+# ───── ENDPOINTS ─────
+endpoint_add_tcp "0.0.0.0:30120"
+endpoint_add_udp "0.0.0.0:30120"
+
+# ───── DATABASE (mete a tua password) ─────
+set mysql_connection_string "mysql://root:YOUR_PASSWORD@localhost:3306/fivem_server?charset=utf8mb4"
+set mysql_debug false
+
+# ───── LICENÇA (gera em keymaster.fivem.net) ─────
+sv_licenseKey "YOUR_LICENSE_KEY_HERE"
+sv_hostname "Distrito 5 - DEV"
+sets sv_projectName "Distrito 5"
+sets sv_projectDesc "Servidor PT em desenvolvimento"
+
+# ───── CONFIG GERAL ─────
+sv_maxclients 32
+sv_scriptHookAllowed 0
+sv_enforceGameBuild 2944
+
+# ───── ONESYNC ─────
+set onesync on
+set onesync_population true
+
+# ───── RESOURCES BASE FIVEM ─────
+ensure chat
+ensure sessionmanager
+ensure hardcap
+ensure baseevents
+ensure rconlog
+ensure playernames
+
+# ───── DEPENDÊNCIAS ─────
+ensure oxmysql
+ensure ox_lib
+
+# ───── ESX CORE ─────
+ensure cron
+ensure es_extended
+ensure esx_menu_default
+ensure esx_menu_dialog
+ensure esx_menu_list
+ensure esx_context
+ensure esx_notify
+ensure esx_textui
+ensure esx_progressbar
+ensure skinchanger
+ensure esx_skin
+ensure esx_identity
+ensure esx_inventory
